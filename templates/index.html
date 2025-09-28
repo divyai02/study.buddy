@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Study Buddy</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container { 
+            max-width: 800px; 
+            margin: 0 auto; 
+            padding: 20px; 
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .quote-card {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            border-left: 5px solid #667eea;
+        }
+        
+        .section { 
+            background: rgba(255,255,255,0.95); 
+            padding: 25px; 
+            margin: 15px 0; 
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+        }
+        
+        h3 { 
+            color: #333; 
+            margin-top: 0;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        input, button { 
+            padding: 12px; 
+            margin: 8px; 
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        input {
+            border: 2px solid #ddd;
+            width: 200px;
+        }
+        
+        input:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .feature-item {
+            background: rgba(255,255,255,0.9);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .urgent-section {
+            background: #ffe6e6;
+            border: 2px solid #ff4444;
+        }
+        
+        .urgent-button {
+            background: linear-gradient(135deg, #ff4444, #cc0000);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Study Buddy</h1>
+            <p>Your Smart Python-Powered Study Assistant</p>
+        </div>
+
+        <!-- QUOTE OF THE DAY -->
+        <div class="quote-card">
+            <h3>💡 Quote of the Day</h3>
+            <p id="quoteText">"The beautiful thing about learning is that no one can take it away from you." - B.B. King</p>
+            <button onclick="newQuote()">New Quote</button>
+        </div>
+
+        <div class="feature-grid">
+            <!-- 1. ITERATOR DEMO -->
+            <div class="section">
+                <h3>🔁 Iterator: Browse Resources</h3>
+                <a href="/next_resource"><button>Show All Resources (Iterator Demo)</button></a>
+            </div>
+
+            <!-- 2. FILE STORAGE DEMO -->
+            <div class="section">
+                <h3>📝 File Storage: Add Note</h3>
+                <form action="/add_note" method="post">
+                    <input type="text" name="note" placeholder="Enter your note" required>
+                    <button type="submit">Save Note</button>
+                </form>
+                <a href="/view_notes"><button>View All Notes</button></a>
+            </div>
+
+            <!-- 3. PRIORITY QUEUE DEMO -->
+            <div class="section">
+                <h3>🎯 Priority Queue: Add Task</h3>
+                <form action="/add_task" method="post">
+                    <input type="text" name="task" placeholder="Task description" required style="width: 90%; padding: 10px; margin: 10px 0;">
+                    
+                    <div style="text-align: center; margin: 15px 0;">
+                        <label style="display: block; margin-bottom: 10px; font-weight: bold;">Select Priority:</label>
+                        
+                        <div style="display: flex; flex-direction: column; align-items: flex-start; width: 200px; margin: 0 auto;">
+                            <label style="margin: 5px 0;">
+                                <input type="radio" name="priority" value="1" checked> ⭐⭐⭐⭐⭐ (Highest)
+                            </label>
+                            <label style="margin: 5px 0;">
+                                <input type="radio" name="priority" value="2"> ⭐⭐⭐⭐ (High)
+                            </label>
+                            <label style="margin: 5px 0;">
+                                <input type="radio" name="priority" value="3"> ⭐⭐⭐ (Medium)
+                            </label>
+                            <label style="margin: 5px 0;">
+                                <input type="radio" name="priority" value="4"> ⭐⭐ (Low)
+                            </label>
+                            <label style="margin: 5px 0;">
+                                <input type="radio" name="priority" value="5"> ⭐ (Lowest)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" style="padding: 10px 20px; margin: 10px 0;">Add Task</button>
+                </form>
+                
+                <!-- URGENT TASK SECTION -->
+                <div class="urgent-section" style="background: #ffe6e6; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <h4 style="color: #cc0000; margin: 0 0 10px 0;">🚨 Add Urgent Task (ASAP)</h4>
+                    <form action="/add_urgent_task" method="post">
+                        <input type="text" name="task" placeholder="Urgent task description" required style="width: 90%;">
+                        <button type="submit" class="urgent-button" style="background: #ff4444; color: white; padding: 10px 15px;">Add Urgent Task</button>
+                    </form>
+                </div>
+                
+                <div style="margin-top: 15px;">
+                    <a href="/view_tasks"><button>View Task Queue</button></a>
+                    <a href="/next_task"><button>Get Next Task</button></a>
+                </div>
+            </div>
+
+            <!-- 4. PANDAS/PLOTLY DEMO -->
+            <div class="section">
+                <h3>📊 Data Visualization: Progress Tracking</h3>
+                <form action="/add_progress" method="post">
+                    <input type="text" name="subject" placeholder="Subject" required>
+                    <input type="number" name="hours" placeholder="Hours studied" step="0.5" required>
+                    <button type="submit">Add Progress</button>
+                </form>
+                <a href="/view_progress"><button>View Progress Chart</button></a>
+            </div>
+
+            <!-- 5. ADD RESOURCE -->
+            <div class="section">
+                <h3>➕ Add Study Resource</h3>
+                <form action="/add_resource" method="post">
+                    <input type="text" name="resource" placeholder="Resource name" required>
+                    <button type="submit">Add Resource</button>
+                </form>
+                <a href="/view_resources"><button>View All Resources</button></a>
+            </div>
+
+            <!-- 6. FILE UPLOAD -->
+            <div class="section">
+                <h3>📁 File Upload</h3>
+                <form action="/upload" method="post" enctype="multipart/form-data">
+                    <input type="file" name="file" required>
+                    <button type="submit">Upload File</button>
+                </form>
+                <a href="/view_uploads"><button>View All Uploaded Files</button></a>
+            </div>
+
+            <!-- 7. SUBJECT-BASED FILE UPLOAD -->
+            <div class="section">
+                <h3>📚 Upload by Subject</h3>
+                <form action="/upload_by_subject" method="post" enctype="multipart/form-data">
+                    <input type="text" name="subject" placeholder="Subject (e.g., DBMS, Python)" required><br>
+                    <input type="file" name="file" required><br>
+                    <button type="submit">Upload to Subject</button>
+                </form>
+            </div>
+
+            <!-- 8. SEARCH -->
+            <div class="section">
+                <h3>🔍 Search Resources</h3>
+                <form action="/search" method="post">
+                    <input type="text" name="keyword" placeholder="Search keyword" required>
+                    <button type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // QUOTE OF THE DAY FEATURE
+        const quotes = [
+            "Education is the most powerful weapon which you can use to change the world. - Nelson Mandela",
+            "The capacity to learn is a gift; the ability to learn is a skill; the willingness to learn is a choice. - Brian Herbert",
+            "Learning never exhausts the mind. - Leonardo da Vinci",
+            "Study without desire spoils the memory, and it retains nothing that it takes in. - Leonardo da Vinci",
+            "The more that you read, the more things you will know. The more that you learn, the more places you'll go. - Dr. Seuss",
+            "Education is not the filling of a pail, but the lighting of a fire. - William Butler Yeats"
+        ];
+        
+        function newQuote() {
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById('quoteText').textContent = randomQuote;
+        }
+    </script>
+</body>
+</html>
